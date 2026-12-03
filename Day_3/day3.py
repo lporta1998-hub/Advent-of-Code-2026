@@ -11,3 +11,15 @@ for r in range(R):
                 count +=1
 
 print(count)
+
+trees = {(r, c) for r, row in enumerate(grid)
+         for c, col in enumerate(row) if col == "#"}
+conteggio=0
+for (r1, c1) in trees:
+    for (r2, c2) in trees:
+        a, b = r2 - r1, c2 - c1
+        if a >= 0 and b >=1:
+            if (r1 +a+b, c1 + b - a) in trees and (r1+b, c1 -a) in trees:
+                conteggio +=1
+
+print(conteggio)
